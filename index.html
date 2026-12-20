@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Anh thanh niên thiết kế dạo — nhận thiết kế logo, poster, banner, standee, menu, website HTML và ấn phẩm truyền thông theo yêu cầu.">
+  <title>Anh thanh niên thiết kế dạo — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12151d;
+      --surface-2: #181c26;
+      --text: #f7f8fb;
+      --muted: #a8afbd;
+      --line: rgba(255,255,255,.12);
+      --blue: #3578ff;
+      --cyan: #55d6ff;
+      --orange: #ff9b4a;
+      --yellow: #ffd166;
+      --shadow: 0 26px 80px rgba(0,0,0,.34);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(53,120,255,.18), transparent 28%),
+        radial-gradient(circle at 94% 34%, rgba(255,155,74,.12), transparent 24%);
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--cyan); font-size: .78rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--cyan); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif; line-height: 1.08; letter-spacing: -.04em; }
+    h1 { font-size: clamp(3rem, 7vw, 6.7rem); max-width: 800px; margin: 22px 0 24px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 14px 0 18px; }
+    h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .muted { color: var(--muted); }
+    .highlight { color: var(--cyan); }
+    .gradient-text { background: linear-gradient(100deg, #fff 10%, var(--cyan) 44%, var(--orange) 88%); -webkit-background-clip: text; color: transparent; }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: rgba(11,13,18,.76); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: -.03em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: #07101d; background: linear-gradient(135deg, var(--cyan), var(--blue)); border-radius: 12px; font-weight: 900; box-shadow: 0 8px 28px rgba(53,120,255,.34); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #c9ced8; font-size: .92rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+    .lang-switch { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); }
+    .lang-switch button { border: 0; border-radius: 999px; padding: 6px 8px; background: transparent; color: #9da6b5; font: 800 .68rem 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: .2s; }
+    .lang-switch button.active, .lang-switch button:hover { color: #06101d; background: var(--cyan); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 999px; padding: 12px 18px; font-weight: 800; font-size: .9rem; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .nav-cta, .button-primary { color: #06101d; background: var(--cyan); box-shadow: 0 12px 28px rgba(85,214,255,.16); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 15px 34px rgba(85,214,255,.23); }
+    .button-ghost { color: #fff; border-color: var(--line); background: rgba(255,255,255,.04); }
+    .menu-toggle { display: none; background: none; border: 0; color: #fff; font-size: 1.5rem; }
+
+    .hero { min-height: 790px; padding: 176px 0 100px; position: relative; display: flex; align-items: center; }
+    .hero::after { content: ''; position: absolute; width: 320px; height: 320px; right: -110px; top: 110px; border: 1px solid rgba(85,214,255,.14); border-radius: 50%; box-shadow: 0 0 0 28px rgba(85,214,255,.025), 0 0 0 56px rgba(85,214,255,.018); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 70px; align-items: center; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-copy::before { content: 'ANH THANH NIÊN'; position: absolute; left: -10px; top: -92px; font-family: 'Space Grotesk'; font-weight: 800; font-size: clamp(4rem, 10vw, 9rem); letter-spacing: -.08em; color: rgba(255,255,255,.025); z-index: -1; }
+    .hero-copy p { max-width: 610px; color: var(--muted); font-size: 1.08rem; }
+    .hero-copy p { max-width: 610px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 32px 0 38px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 10px 18px; color: #d6d9e0; font-size: .88rem; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-note i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+    .hero-art { position: relative; min-height: 490px; }
+    .hero-card { position: absolute; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 26px; box-shadow: var(--shadow); background: #12151b; transition: transform .35s ease, box-shadow .35s ease; }
+    .hero-card:hover { box-shadow: 0 30px 90px rgba(53,120,255,.25); }
+    .hero-card.main { width: 75%; right: 0; top: 18px; transform: rotate(3deg); }
+    .hero-card.main:hover { transform: rotate(1deg) translateY(-8px); }
+    .hero-card.small { width: 48%; left: 0; bottom: 8px; transform: rotate(-7deg); z-index: 2; }
+    .hero-card.small:hover { transform: rotate(-4deg) translateY(-8px); }
+    .hero-card img { aspect-ratio: 1.42; width: 100%; object-fit: cover; }
+    .hero-card .tag { position: absolute; left: 16px; bottom: 14px; padding: 7px 11px; border-radius: 999px; font-size: .72rem; background: rgba(7,12,20,.76); border: 1px solid rgba(255,255,255,.15); }
+    .orb { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(85,214,255,.82), rgba(53,120,255,.18) 44%, transparent 68%); filter: blur(2px); top: 30px; left: -60px; z-index: -1; }
+    .stamp { position: absolute; right: 5%; bottom: 6%; width: 110px; height: 110px; border: 1px dashed rgba(255,209,102,.9); border-radius: 50%; display: grid; place-items: center; text-align: center; transform: rotate(14deg); color: var(--yellow); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+    .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; color: #737c8e; font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
+    .marquee-inner { display: inline-flex; gap: 34px; padding: 17px 0; animation: move 25s linear infinite; }
+    .marquee b { color: var(--orange); }
+    @keyframes move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    section { padding: 112px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 42px; }
+    .section-head > div:first-child { max-width: 620px; }
+    .section-head p { max-width: 470px; color: var(--muted); margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .service-card { min-height: 250px; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018)); border-radius: var(--radius); transition: transform .25s ease, border-color .25s ease, background .25s ease; position: relative; overflow: hidden; }
+    .service-card::after { content: ''; position: absolute; width: 90px; height: 90px; right: -28px; top: -28px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 14px rgba(255,255,255,.018), 0 0 0 28px rgba(255,255,255,.012); }
+    .service-card > * { position: relative; z-index: 1; }
+    .service-card:hover { transform: translateY(-7px); border-color: rgba(85,214,255,.55); background: linear-gradient(145deg, rgba(85,214,255,.12), rgba(255,255,255,.025)); }
+    .service-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #07101d; background: var(--cyan); border-radius: 14px; margin-bottom: 22px; font-weight: 900; }
+    .service-card:nth-child(2) .service-icon { background: var(--orange); }
+    .service-card:nth-child(3) .service-icon { background: var(--yellow); }
+    .service-card:nth-child(4) .service-icon { background: #b5a1ff; }
+    .service-card p { color: var(--muted); font-size: .9rem; }
+    .service-card small { color: #e1e5eb; font-weight: 700; }
+
+    .work-section { background: #0f1219; }
+    .work-grid { display: grid; grid-template-columns: 1.35fr .65fr; grid-template-rows: auto auto; gap: 18px; }
+    .work-card { position: relative; overflow: hidden; min-height: 270px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .work-card.large { grid-row: span 2; min-height: 560px; }
+    .work-card::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; z-index: 1; pointer-events: none; opacity: .7; }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s ease; }
+    .work-card:hover img { filter: saturate(1.2) contrast(1.05); }
+    .work-card:hover img { transform: scale(1.05); }
+    .work-overlay { position: absolute; inset: auto 0 0; padding: 26px; background: linear-gradient(transparent, rgba(3,5,10,.9)); }
+    .work-overlay span { display: inline-block; color: var(--cyan); font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .work-overlay h3 { margin: 0; font-size: 1.45rem; }
+
+    .promise-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .promise-copy p { color: var(--muted); font-size: 1.05rem; }
+    .promise-card { padding: 32px; border: 1px solid rgba(85,214,255,.28); border-radius: var(--radius); background: linear-gradient(135deg, rgba(53,120,255,.14), rgba(255,155,74,.06)); }
+    .promise-card strong { display: block; font-size: 1.55rem; font-family: 'Space Grotesk'; margin-bottom: 16px; }
+    .promise-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .promise-list li { display: flex; gap: 12px; color: #dfe4ec; font-size: .94rem; }
+    .promise-list li::before { content: '↗'; color: var(--cyan); font-weight: 900; }
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 42px; }
+    .step { padding: 22px; border-top: 2px solid var(--blue); background: rgba(255,255,255,.035); border-radius: 0 0 18px 18px; }
+    .step b { display: block; color: var(--orange); font-size: .78rem; letter-spacing: .12em; margin-bottom: 12px; }
+    .step p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+
+    .contact-section { padding-top: 40px; }
+    .contact-box { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 48px; border-radius: 32px; background: linear-gradient(118deg, #1a56d8 0%, #1244ad 50%, #8b3f67 100%); position: relative; overflow: hidden; }
+    .contact-box::after { content: 'ANH THANH NIÊN'; position: absolute; right: -20px; bottom: -52px; font-family: 'Space Grotesk'; font-size: 10rem; font-weight: 800; line-height: 1; color: rgba(255,255,255,.07); pointer-events: none; }
+    .contact-box h2 { max-width: 690px; margin-bottom: 14px; }
+    .contact-box p { color: rgba(255,255,255,.76); max-width: 620px; margin-bottom: 0; }
+    .qr-wrap { width: 188px; padding: 10px; border-radius: 18px; background: #fff; transform: rotate(3deg); z-index: 1; box-shadow: 0 18px 40px rgba(0,0,0,.24); }
+    .qr-wrap img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; position: relative; z-index: 1; }
+    .contact-actions .button-primary { background: #fff; color: #0a2d7c; }
+    .contact-actions .button-ghost { border-color: rgba(255,255,255,.35); }
+
+    footer { padding: 34px 0 46px; border-top: 1px solid var(--line); color: #7f8795; font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-inner strong { color: #fff; font-family: 'Space Grotesk'; }
+    .footer-links { display: flex; gap: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (max-width: 920px) {
+      .hero-grid, .promise-grid { grid-template-columns: 1fr; gap: 45px; }
+      .hero { padding-top: 135px; }
+      .hero-art { min-height: 440px; max-width: 620px; width: 100%; margin: 0 auto; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work-card.large { grid-column: span 2; grid-row: auto; min-height: 430px; }
+      .contact-box { grid-template-columns: 1fr; }
+      .qr-wrap { width: 188px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .nav { height: 68px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 14px; right: 14px; padding: 18px; flex-direction: column; align-items: stretch; background: #151820; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 8px 4px; }
+      .nav-cta { display: none; }
+      .lang-switch { margin-left: auto; margin-right: 4px; }
+      .menu-toggle { display: block; }
+      .hero { min-height: auto; padding: 125px 0 78px; }
+      h1 { font-size: clamp(2.8rem, 15vw, 4.5rem); }
+      .hero-art { min-height: 330px; }
+      .hero-card.main { width: 78%; }
+      .hero-card.small { width: 52%; }
+      .stamp { width: 84px; height: 84px; font-size: .56rem; }
+      section { padding: 76px 0; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .section-head p { margin-top: 16px; }
+      .services-grid, .process { grid-template-columns: 1fr; }
+      .work-grid { display: block; }
+      .work-card, .work-card.large { min-height: 290px; margin-bottom: 14px; }
+      .contact-box { padding: 30px 22px; border-radius: 24px; }
+      .contact-box::after { font-size: 6rem; bottom: -20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Anh thanh niên thiết kế dạo trang chủ"><span class="brand-mark">A</span><span>Anh thanh niên thiết kế dạo</span></a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" data-lang="vi" class="active">VI</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+      </div>
+      <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#dich-vu" data-i18n="navServices">Dịch vụ</a>
+        <a href="#du-an" data-i18n="navWork">Dự án</a>
+        <a href="#quy-trinh" data-i18n="navProcess">Quy trình</a>
+        <a href="#lien-he" data-i18n="navContact">Liên hệ</a>
+      </nav>
+      <a class="nav-cta" href="#lien-he" data-i18n="navCta">Bắt đầu một ý tưởng ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow" data-i18n="heroEyebrow">Anh thanh niên thiết kế dạo · Chuyên Gia Thiết kế</span>
+          <h1 data-i18n="heroTitle">Ý tưởng của bạn,<br><span class="gradient-text">diện mạo chuyên nghiệp.</span></h1>
+          <p data-i18n="heroText">Mình là Anh thanh niên thiết kế dạo — nhận thiết kế theo yêu cầu cho cửa hàng, doanh nghiệp và cá nhân. Từ một chiếc logo nhỏ đến poster, menu, standee hay website HTML, mọi sản phẩm đều được chăm chút để giúp bạn tự tin giới thiệu thương hiệu.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#lien-he" data-i18n="heroButton">Gửi yêu cầu thiết kế ↗</a>
+            <a class="button button-ghost" href="#du-an" data-i18n="workButton">Xem sản phẩm mẫu</a>
+          </div>
+          <div class="hero-note">
+            <span><i></i> <span data-i18n="noteFast">Làm nhanh, trao đổi rõ ràng</span></span>
+            <span><i></i> <span data-i18n="noteRevise">Sửa đến khi bạn thấy phù hợp</span></span>
+            <span><i></i> <span data-i18n="notePrice">Giá linh hoạt theo ngân sách</span></span>
+            <span><i></i> <span data-i18n="noteFamily">Kiếm thêm thu nhập, lo cho gia đình</span></span>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <span class="orb"></span>
+          <div class="hero-card main">
+            <img src="https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png" alt="Minh họa thiết kế giao diện website trên máy tính và điện thoại">
+            <span class="tag">web / landing page</span>
+          </div>
+          <div class="hero-card small">
+            <img src="https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png" alt="Minh họa poster thiết kế đồ họa cao cấp">
+            <span class="tag">brand kit</span>
+          </div>
+          <div class="stamp">làm<br>tới khi<br>ưng ý</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Danh sách dịch vụ">
+      <div class="marquee-inner"><span data-i18n="marquee">LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> WEBSITE HTML <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b> LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> WEBSITE HTML <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b></span></div>
+    </div>
+
+    <section id="dich-vu">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow" data-i18n="servicesEyebrow">What I can do</span><h2 data-i18n="servicesTitle">Một nơi cho mọi nhu cầu hình ảnh.</h2></div>
+          <p data-i18n="servicesText">Từ bản phác thảo đầu tiên đến file hoàn thiện, mình luôn ưu tiên thiết kế dễ dùng, đúng mục tiêu và phù hợp với câu chuyện riêng của bạn.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">01</div><h3 data-i18n="serviceBrandTitle">Nhận diện thương hiệu</h3><p data-i18n="serviceBrandText">Logo, màu sắc, danh thiếp, bộ nhận diện cơ bản và hình ảnh đồng nhất cho thương hiệu.</p><small>Logo · Brand kit · Card</small></article>
+          <article class="service-card reveal"><div class="service-icon">02</div><h3 data-i18n="servicePrintTitle">Ấn phẩm bán hàng</h3><p data-i18n="servicePrintText">Poster, banner, standee, brochure, menu, catalogue và ảnh bìa fanpage thu hút khách hàng.</p><small>Poster · Banner · Menu</small></article>
+          <article class="service-card reveal"><div class="service-icon">03</div><h3 data-i18n="serviceWebTitle">Website HTML</h3><p data-i18n="serviceWebText">Thiết kế landing page hiện đại, responsive và dễ đăng ký cho cửa hàng, doanh nghiệp, cá nhân.</p><small>Landing page · Portfolio</small></article>
+          <article class="service-card reveal"><div class="service-icon">04</div><h3 data-i18n="serviceCustomTitle">Thiết kế theo yêu cầu</h3><p data-i18n="serviceCustomText">Bạn có ý tưởng riêng? Gửi nội dung, hình ảnh hoặc mẫu tham khảo — mình cùng bạn biến nó thành sản phẩm hoàn chỉnh.</p><small>Custom · Fast support</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="du-an">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow" data-i18n="workEyebrow">Selected work</span><h2 data-i18n="workTitle">Một vài hướng thể hiện.</h2></div>
+          <p data-i18n="workText">Hình ảnh minh họa được dựng để bạn hình dung cách sản phẩm có thể xuất hiện trong một portfolio chuyên nghiệp.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card large reveal"><img src="https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png" alt="Minh họa poster và thiết kế đồ họa trên nền tối"><div class="work-overlay"><span data-i18n="workPosterTag">01 / Visual campaign</span><h3 data-i18n="workPosterTitle">Poster có điểm nhấn, nhìn là nhớ.</h3></div></article>
+          <article class="work-card reveal"><img src="https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png" alt="Minh họa website responsive trên thiết bị điện tử"><div class="work-overlay"><span data-i18n="workWebTag">02 / Web design</span><h3 data-i18n="workWebTitle">Landing page rõ ràng, dễ hành động.</h3></div></article>
+          <article class="work-card reveal"><img src="https://sc02.alicdn.com/kf/A1e026636a3514e02a43a3a1c9d40f3f3D.png" alt="Minh họa menu và bộ nhận diện ấn phẩm"><div class="work-overlay"><span data-i18n="workBrandTag">03 / Brand identity</span><h3 data-i18n="workBrandTitle">Đồng bộ từ logo đến từng ấn phẩm.</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quy-trinh">
+      <div class="container">
+        <div class="promise-grid">
+          <div class="promise-copy reveal"><span class="eyebrow" data-i18n="promiseEyebrow">Anh thanh niên thiết kế dạo's promise</span><h2 data-i18n="promiseTitle">Làm tử tế, trao đổi thật, ưu tiên sự hài lòng.</h2><p data-i18n="promiseText">Mình là Anh thanh niên thiết kế dạo, làm thiết kế để kiếm thêm thu nhập và chăm lo cho gia đình. Vì vậy, mỗi yêu cầu đều được mình trân trọng: bạn có thể đề xuất mức giá phù hợp, còn mình tập trung tạo ra sản phẩm đẹp, rõ ràng và dùng được thật.</p></div>
+          <div class="promise-card reveal"><strong data-i18n="promiseQuote">“Không cần biết nói sao cho hay — chỉ cần bạn nói điều mình cần.”</strong><ul class="promise-list"><li data-i18n="promiseStep1">Bạn gửi yêu cầu, nội dung và hình ảnh đang có.</li><li data-i18n="promiseStep2">Mình tư vấn hướng thể hiện và báo giá linh hoạt.</li><li data-i18n="promiseStep3">Hai bên trao đổi, chỉnh sửa để sản phẩm đúng mong muốn.</li><li data-i18n="promiseStep4">Hoàn thiện file và hướng dẫn cách sử dụng / đăng tải.</li></ul></div>
+        </div>
+        <div class="process">
+          <div class="step reveal"><b>01 / BRIEF</b><h3>Gửi điều bạn đang cần</h3><p>Chỉ cần mô tả đơn giản: làm gì, dùng ở đâu, phong cách mong muốn và thời gian cần.</p></div>
+          <div class="step reveal"><b>02 / CREATE</b><h3>Cùng nhau làm rõ ý tưởng</h3><p>Mình lên hướng thiết kế, gửi bản xem trước và tiếp nhận góp ý trực tiếp.</p></div>
+          <div class="step reveal"><b>03 / DELIVER</b><h3>Nhận file dùng được ngay</h3><p>Bàn giao file phù hợp với nhu cầu đăng mạng xã hội, in ấn hoặc đăng website.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="lien-he">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="eyebrow" data-i18n="contactEyebrow">Let's make it real</span>
+            <h2 data-i18n="contactTitle">Cùng Anh thanh niên thiết kế dạo biến ý tưởng thành hình ảnh đáng nhớ.</h2>
+            <p data-i18n="contactText">Gửi yêu cầu ngay hôm nay. Anh thanh niên thiết kế dạo nhận thiết kế nhanh, giá linh hoạt, làm việc tận tâm và đồng hành đến khi sản phẩm phù hợp với bạn.</p>
+            <div class="contact-actions">
+              <a class="button button-primary" href="#lien-he" onclick="copyContact(event)" data-i18n="copyButton">Sao chép lời nhắn mẫu</a>
+              <a class="button button-ghost" href="https://m.me/1569700249549760" target="_blank" rel="noopener" data-i18n="messengerButton">Mở Messenger ↗</a>
+            </div>
+          </div>
+          <div class="qr-wrap" title="Quét mã để nhắn tin trực tiếp cho Anh thanh niên thiết kế dạo trên Messenger">
+            <img src="https://sc04.alicdn.com/kf/S35f145c6ca914915bebce21b61861c6fJ.jpg" alt="Mã QR liên hệ Messenger của Anh thanh niên thiết kế dạo">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>ANH THANH NIÊN / STUDIO</strong><br><span data-i18n="footerTagline">Chuyên Gia Thiết kế · Kiếm thêm thu nhập, lo cho gia đình.</span></div>
+      <div class="footer-links"><a href="#dich-vu" data-i18n="navServices">Dịch vụ</a><a href="#du-an" data-i18n="navWork">Portfolio</a><a href="#lien-he" data-i18n="navContact">Liên hệ</a></div>
+    </div>
+  </footer>
+
+  <div id="toast" data-i18n="toast" style="position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;background:#fff;color:#0b0d12;font-size:.88rem;font-weight:800;transition:.25s;z-index:50">Đã sao chép lời nhắn mẫu.</div>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => links.classList.remove('open')));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const translations = {
+      vi: {
+        navServices: 'Dịch vụ', navWork: 'Dự án', navProcess: 'Quy trình', navContact: 'Liên hệ', navCta: 'Bắt đầu một ý tưởng ↗',
+        heroEyebrow: 'Anh thanh niên thiết kế dạo · Chuyên Gia Thiết kế', heroTitle: 'Ý tưởng của bạn,<br><span class="gradient-text">diện mạo chuyên nghiệp.</span>', heroText: 'Mình là Anh thanh niên thiết kế dạo — nhận thiết kế theo yêu cầu cho cửa hàng, doanh nghiệp và cá nhân. Từ một chiếc logo nhỏ đến poster, menu, standee hay website HTML, mọi sản phẩm đều được chăm chút để giúp bạn tự tin giới thiệu thương hiệu.', heroButton: 'Gửi yêu cầu thiết kế ↗', workButton: 'Xem sản phẩm mẫu',
+        noteFast: 'Làm nhanh, trao đổi rõ ràng', noteRevise: 'Sửa đến khi bạn thấy phù hợp', notePrice: 'Giá linh hoạt theo ngân sách', noteFamily: 'Kiếm thêm thu nhập, lo cho gia đình', marquee: 'LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> WEBSITE HTML <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b> LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> WEBSITE HTML <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b>',
+        workPosterTag: '01 / Visual campaign', workPosterTitle: 'Poster có điểm nhấn, nhìn là nhớ.', workWebTag: '02 / Web design', workWebTitle: 'Landing page rõ ràng, dễ hành động.', workBrandTag: '03 / Brand identity', workBrandTitle: 'Đồng bộ từ logo đến từng ấn phẩm.', servicesEyebrow: 'What I can do', servicesTitle: 'Một nơi cho mọi nhu cầu hình ảnh.', servicesText: 'Từ bản phác thảo đầu tiên đến file hoàn thiện, mình luôn ưu tiên thiết kế dễ dùng, đúng mục tiêu và phù hợp với câu chuyện riêng của bạn.', serviceBrandTitle: 'Nhận diện thương hiệu', serviceBrandText: 'Logo, màu sắc, danh thiếp, bộ nhận diện cơ bản và hình ảnh đồng nhất cho thương hiệu.', servicePrintTitle: 'Ấn phẩm bán hàng', servicePrintText: 'Poster, banner, standee, brochure, menu, catalogue và ảnh bìa fanpage thu hút khách hàng.', serviceWebTitle: 'Website HTML', serviceWebText: 'Thiết kế landing page hiện đại, responsive và dễ đăng ký cho cửa hàng, doanh nghiệp, cá nhân.', serviceCustomTitle: 'Thiết kế theo yêu cầu', serviceCustomText: 'Bạn có ý tưởng riêng? Gửi nội dung, hình ảnh hoặc mẫu tham khảo — mình cùng bạn biến nó thành sản phẩm hoàn chỉnh.',
+        workEyebrow: 'Selected work', workTitle: 'Một vài hướng thể hiện.', workText: 'Hình ảnh minh họa được dựng để bạn hình dung cách sản phẩm có thể xuất hiện trong một portfolio chuyên nghiệp.', promiseEyebrow: "Anh thanh niên thiết kế dạo's promise", promiseTitle: 'Làm tử tế, trao đổi thật, ưu tiên sự hài lòng.', promiseText: 'Mình là Anh thanh niên thiết kế dạo, làm thiết kế để kiếm thêm thu nhập và chăm lo cho gia đình. Vì vậy, mỗi yêu cầu đều được mình trân trọng: bạn có thể đề xuất mức giá phù hợp, còn mình tập trung tạo ra sản phẩm đẹp, rõ ràng và dùng được thật.', promiseQuote: '“Không cần biết nói sao cho hay — chỉ cần bạn nói điều mình cần.”', promiseStep1: 'Bạn gửi yêu cầu, nội dung và hình ảnh đang có.', promiseStep2: 'Mình tư vấn hướng thể hiện và báo giá linh hoạt.', promiseStep3: 'Hai bên trao đổi, chỉnh sửa để sản phẩm đúng mong muốn.', promiseStep4: 'Hoàn thiện file và hướng dẫn cách sử dụng / đăng tải.', contactEyebrow: "Let's make it real", contactTitle: 'Cùng Anh thanh niên thiết kế dạo biến ý tưởng thành hình ảnh đáng nhớ.', contactText: 'Gửi yêu cầu ngay hôm nay. Anh thanh niên thiết kế dạo nhận thiết kế nhanh, giá linh hoạt, làm việc tận tâm và đồng hành đến khi sản phẩm phù hợp với bạn.', copyButton: 'Sao chép lời nhắn mẫu', messengerButton: 'Mở Messenger ↗', footerTagline: 'Chuyên Gia Thiết kế · Kiếm thêm thu nhập, lo cho gia đình.', toast: 'Đã sao chép lời nhắn mẫu.'
+      },
+      en: {
+        navServices: 'Services', navWork: 'Work', navProcess: 'Process', navContact: 'Contact', navCta: 'Start an idea ↗',
+        heroEyebrow: 'The casual young designer · Design Specialist', heroTitle: 'Your idea,<br><span class="gradient-text">professionally expressed.</span>', heroText: 'I am The casual young designer — creating custom visuals for shops, businesses and individuals. From a small logo to posters, menus, standees and HTML websites, every piece is made with care so you can present your brand with confidence.', heroButton: 'Send a design brief ↗', workButton: 'View sample work',
+        noteFast: 'Fast and clear communication', noteRevise: 'Refined until it feels right', notePrice: 'Flexible budget-friendly pricing', noteFamily: 'Designing more to support my family', marquee: 'LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> HTML WEBSITE <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b> LOGO <b>✦</b> POSTER <b>✦</b> BANNER <b>✦</b> HTML WEBSITE <b>✦</b> STANDEE <b>✦</b> BROCHURE <b>✦</b> MENU <b>✦</b> FANPAGE COVER <b>✦</b>',
+        servicesEyebrow: 'What I can do', servicesTitle: 'One place for every visual need.', servicesText: 'From the first sketch to the final file, I focus on work that is useful, clear and shaped around your story.', serviceBrandTitle: 'Brand identity', serviceBrandText: 'Logos, color systems, business cards and essential brand visuals that feel consistent.', servicePrintTitle: 'Sales materials', servicePrintText: 'Posters, banners, standees, brochures, menus, catalogues and fanpage covers.', serviceWebTitle: 'HTML websites', serviceWebText: 'Modern responsive landing pages for shops, businesses and personal brands.', serviceCustomTitle: 'Custom design', serviceCustomText: 'Have a specific idea? Send your content, images or references and we will shape it together.',
+        workPosterTag: '01 / Visual campaign', workPosterTitle: 'A poster with a memorable point of view.', workWebTag: '02 / Web design', workWebTitle: 'A landing page built for action.', workBrandTag: '03 / Brand identity', workBrandTitle: 'A visual system that stays consistent.', workEyebrow: 'Selected work', workTitle: 'A few visual directions.', workText: 'A curated set of visual studies to show how your work can live inside a polished portfolio.', promiseEyebrow: "The casual young designer's promise", promiseTitle: 'Honest collaboration, thoughtful design, genuine care.', promiseText: 'I design to build extra income and take care of my family. That is why I value every request: you can suggest a budget that works for you, while I focus on making something clear, useful and beautiful.', promiseQuote: '“You do not need the perfect words — just tell me what you need.”', promiseStep1: 'Send your brief, content and available images.', promiseStep2: 'I suggest a direction and a flexible quote.', promiseStep3: 'We refine the design until it feels right.', promiseStep4: 'Receive ready-to-use files and posting guidance.', contactEyebrow: "Let's make it real", contactTitle: 'Let’s turn your idea into something memorable.', contactText: 'Send a brief today. I work quickly, keep pricing flexible and stay with the project until it feels right for you.', copyButton: 'Copy sample message', messengerButton: 'Open Messenger ↗', footerTagline: 'Design Specialist · Building extra income for my family.', toast: 'Sample message copied.'
+      },
+      zh: {
+        navServices: '服务', navWork: '作品', navProcess: '流程', navContact: '联系', navCta: '开始一个想法 ↗',
+        heroEyebrow: '随性青年设计师 · 设计专家', heroTitle: '你的想法，<br><span class="gradient-text">专业呈现。</span>', heroText: '我是“随性青年设计师”，为店铺、企业和个人提供定制设计。从一个小 Logo，到海报、菜单、展架和 HTML 网站，每一份作品都经过认真打磨，让你更自信地展示品牌。', heroButton: '提交设计需求 ↗', workButton: '查看作品示例',
+        noteFast: '快速沟通，表达清晰', noteRevise: '持续修改到满意', notePrice: '预算灵活，价格友好', noteFamily: '用设计增加收入，照顾家庭', marquee: 'LOGO <b>✦</b> 海报 <b>✦</b> 横幅 <b>✦</b> HTML 网站 <b>✦</b> 展架 <b>✦</b> 宣传册 <b>✦</b> 菜单 <b>✦</b> 主页封面 <b>✦</b> LOGO <b>✦</b> 海报 <b>✦</b> 横幅 <b>✦</b> HTML 网站 <b>✦</b> 展架 <b>✦</b> 宣传册 <b>✦</b> 菜单 <b>✦</b> 主页封面 <b>✦</b>',
+        servicesEyebrow: '我能做什么', servicesTitle: '满足各种视觉设计需求。', servicesText: '从最初的草图到最终文件，我重视实用性、清晰度以及与你故事相符的设计方向。', serviceBrandTitle: '品牌识别', serviceBrandText: 'Logo、色彩、名片以及基础品牌视觉，让品牌保持统一。', servicePrintTitle: '宣传物料', servicePrintText: '海报、横幅、展架、宣传册、菜单、目录和主页封面。', serviceWebTitle: 'HTML 网站', serviceWebText: '为店铺、企业和个人打造现代、响应式的落地页。', serviceCustomTitle: '定制设计', serviceCustomText: '有特别的想法吗？发来内容、图片或参考样式，我们一起完成。',
+        workPosterTag: '01 / 海报设计', workPosterTitle: '让人一眼记住的海报。', workWebTag: '02 / 网页设计', workWebTitle: '为行动而设计的落地页。', workBrandTag: '03 / 品牌识别', workBrandTitle: '从 Logo 到物料保持统一。', workEyebrow: '精选作品', workTitle: '几种视觉呈现方向。', workText: '通过这些视觉示例，展示作品如何出现在一个精致的个人作品集里。', promiseEyebrow: '随性青年设计师的承诺', promiseTitle: '认真制作，真诚沟通，重视你的满意。', promiseText: '我通过设计增加收入并照顾家庭，所以珍惜每一个需求。你可以提出适合自己的预算，我则专注于制作清晰、实用又好看的作品。', promiseQuote: '“不需要说得完美，只要告诉我你需要什么。”', promiseStep1: '发送需求、内容和现有图片。', promiseStep2: '我提供设计方向和灵活报价。', promiseStep3: '双方沟通修改，直到作品符合期待。', promiseStep4: '交付可直接使用的文件和发布说明。', contactEyebrow: '让想法成为现实', contactTitle: '让我们把你的想法变成令人记住的视觉作品。', contactText: '现在就发送需求。我会快速设计、灵活报价，并陪你一起完成满意的作品。', copyButton: '复制示例留言', messengerButton: '打开 Messenger ↗', footerTagline: '设计专家 · 用设计增加收入，照顾家庭。', toast: '示例留言已复制。'
+      }
+    };
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.vi;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('.lang-switch button').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+      localStorage.setItem('preferredLanguage', lang);
+    }
+    document.querySelectorAll('.lang-switch button').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+    applyLanguage(localStorage.getItem('preferredLanguage') || 'vi');
+    function copyContact(event) {
+      event.preventDefault();
+      const lang = localStorage.getItem('preferredLanguage') || 'vi';
+      const text = lang === 'zh' ? '你好，我想咨询设计需求。需要制作的内容：... 期望时间：... 预算：...' : lang === 'en' ? 'Hello, I would like to discuss a design request. Needed item: ... Timeline: ... Budget: ...' : 'Xin chào, mình muốn trao đổi về một yêu cầu thiết kế. Nội dung cần làm: ... Thời gian mong muốn: ... Ngân sách dự kiến: ...';
+      navigator.clipboard?.writeText(text);
+      const toast = document.querySelector('#toast');
+      toast.textContent = translations[lang].toast;
+      toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)';
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,20px)'; }, 2400);
+    }
+  </script>
+</body>
+</html>
