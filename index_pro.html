@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090e">
+  <meta name="description" content="Anh thanh niên thiết kế dạo — Studio thiết kế đồ họa, nhận diện thương hiệu, poster, ấn phẩm truyền thông và website HTML chuyên nghiệp, sáng tạo, giá linh hoạt.">
+  <title>Anh thanh niên thiết kế dạo — Creative Design & Web Studio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-alt: #0d111a;
+      --surface: #121722;
+      --surface-2: #182030;
+      --surface-glass: rgba(18, 23, 34, 0.72);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --muted: #64748b;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-glow: rgba(56, 189, 248, 0.28);
+      
+      --blue: #2563eb;
+      --blue-glow: #3b82f6;
+      --cyan: #38bdf8;
+      --cyan-bright: #00f2fe;
+      --indigo: #6366f1;
+      --purple: #a855f7;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --yellow: #fbbf24;
+      
+      --gradient-brand: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --gradient-fire: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+      --gradient-purple: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --gradient-dark: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+      
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.2);
+      
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', -apple-system, sans-serif;
+      line-height: 1.68;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Lighting Background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 30%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 48%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Noise Texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: min(1220px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Typography & Utilities */
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #ffffff 0%, var(--cyan) 45%, var(--purple) 85%, var(--orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Header & Nav */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      transition: var(--transition);
+    }
+    .site-header.scrolled {
+      background: rgba(7, 9, 14, 0.94);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--gradient-brand);
+      color: #04101e;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+      position: relative;
+    }
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 14px;
+      background: var(--gradient-brand);
+      z-index: -1;
+      opacity: 0.4;
+      filter: blur(6px);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--cyan);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-full);
+    }
+    .lang-switch button {
+      border: 0;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .lang-switch button.active, .lang-switch button:hover {
+      background: var(--cyan);
+      color: #04101e;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #04101e;
+      box-shadow: 0 10px 28px rgba(0, 242, 254, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(0, 242, 254, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+      color: #fff;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-2px);
+    }
+    .btn-fire {
+      background: var(--gradient-fire);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.3);
+    }
+    .btn-fire:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(249, 115, 22, 0.45);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 180px 0 110px;
+      position: relative;
+      min-height: 860px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-full);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      position: relative;
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: #10b981;
+      opacity: 0.5;
+      animation: pulse 2s infinite ease-out;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      margin-bottom: 24px;
+      line-height: 1.08;
+    }
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-item h4 {
+      font-size: 1.9rem;
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+    .stat-item h4 span {
+      color: var(--cyan);
+      font-size: 1.4rem;
+    }
+    .stat-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    /* Hero Visual Showcase 3D */
+    .hero-visual {
+      position: relative;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-glow-orb {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.25) 0%, rgba(99, 102, 241, 0.15) 50%, transparent 70%);
+      filter: blur(50px);
+      z-index: 0;
+      animation: floatOrb 8s infinite alternate ease-in-out;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(-20px, -20px) scale(0.9); }
+      100% { transform: translate(30px, 20px) scale(1.1); }
+    }
+
+    .floating-card {
+      position: absolute;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .floating-card:hover {
+      box-shadow: 0 25px 60px rgba(0, 242, 254, 0.3);
+      z-index: 10 !important;
+    }
+    .floating-card.card-main {
+      width: 78%;
+      right: 0;
+      top: 20px;
+      transform: rotate(2.5deg);
+      z-index: 2;
+    }
+    .floating-card.card-main:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+    }
+    .floating-card.card-sub {
+      width: 55%;
+      left: -10px;
+      bottom: 25px;
+      transform: rotate(-6deg);
+      z-index: 3;
+    }
+    .floating-card.card-sub:hover {
+      transform: rotate(-2deg) translateY(-8px) scale(1.03);
+    }
+    .floating-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+    .floating-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .interactive-stamp {
+      position: absolute;
+      right: -15px;
+      bottom: -15px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(18, 23, 34, 0.92);
+      border: 2px dashed var(--yellow);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--yellow);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transform: rotate(12deg);
+      z-index: 5;
+      animation: rotateStamp 20s linear infinite;
+    }
+    @keyframes rotateStamp {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .interactive-stamp:hover {
+      animation-play-state: paused;
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Infinite Marquee */
+    .marquee-container {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 18px 0;
+      position: relative;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 40px;
+      animation: marqueeScroll 28s linear infinite;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .marquee-track b { color: var(--cyan); }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 40px; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Main Sections */
+    section { padding: 120px 0; position: relative; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    .section-head.center {
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      margin-top: 6px;
+    }
+    .section-head p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      font-size: 1.02rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-brand);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.08) 0%, var(--surface) 100%);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--cyan);
+    }
+    .service-card:nth-child(2) .service-icon-box {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: rgba(249, 115, 22, 0.25);
+      color: var(--orange);
+    }
+    .service-card:nth-child(3) .service-icon-box {
+      background: rgba(168, 85, 247, 0.12);
+      border-color: rgba(168, 85, 247, 0.25);
+      color: var(--purple);
+    }
+    .service-card:nth-child(4) .service-icon-box {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+      color: var(--emerald);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+    .service-tags span {
+      background: rgba(255,255,255,0.04);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--line);
+    }
+
+    /* Portfolio Gallery & Filter */
+    .portfolio-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .portfolio-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan);
+      color: #04101e;
+      border-color: var(--cyan);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: var(--shadow-lg);
+    }
+    .portfolio-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+    }
+    .portfolio-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .portfolio-item:hover .portfolio-img-wrap img {
+      transform: scale(1.08);
+    }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(7, 9, 14, 0.95) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+    .portfolio-category {
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .portfolio-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .portfolio-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(7, 9, 14, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      color: #fff;
+    }
+
+    /* Before / After Redesign Comparison Interactive Slider */
+    .compare-section {
+      background: var(--bg);
+    }
+    .compare-container {
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      padding: 30px;
+    }
+    .compare-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .compare-slider-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      user-select: none;
+    }
+    .compare-img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .compare-before {
+      z-index: 1;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid var(--cyan);
+      box-shadow: 4px 0 25px rgba(0, 242, 254, 0.4);
+    }
+    .compare-before img {
+      width: 900px;
+      max-width: none;
+      height: 480px;
+      object-fit: cover;
+    }
+    .compare-label {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 5;
+    }
+    .compare-label.before-label {
+      left: 16px;
+      background: rgba(249, 115, 22, 0.85);
+      color: #fff;
+    }
+    .compare-label.after-label {
+      right: 16px;
+      background: rgba(56, 189, 248, 0.85);
+      color: #04101e;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #04101e;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    /* Interactive Cost Estimator Calculator */
+    .calculator-section {
+      background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+      border-top: 1px solid var(--line);
+    }
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+    .calc-group {
+      margin-bottom: 26px;
+    }
+    .calc-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .calc-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .calc-chip {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      font-size: 0.88rem;
+    }
+    .calc-chip input { display: none; }
+    .calc-chip:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.05);
+    }
+    .calc-chip.selected {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .calc-summary {
+      background: rgba(7, 9, 14, 0.8);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .summary-total {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed rgba(255,255,255,0.15);
+    }
+    .summary-total-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .summary-price {
+      font-size: 2.2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 4px 0 16px;
+    }
+
+    /* Interactive Brief Builder & Contact */
+    .contact-section {
+      background: var(--bg-alt);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .contact-info-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(168, 85, 247, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-channels {
+      display: grid;
+      gap: 16px;
+      margin: 30px 0;
+    }
+    .channel-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+    .channel-box:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--cyan);
+      transform: translateX(6px);
+    }
+    .channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gradient-brand);
+      color: #04101e;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .channel-meta strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .channel-meta span {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.92rem;
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.05);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+    textarea.form-control { resize: vertical; min-height: 110px; }
+
+    /* Testimonials & FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.active {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), var(--surface));
+    }
+    .faq-header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: #fff;
+    }
+    .faq-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      color: var(--cyan);
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 24px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .faq-item.active .faq-body {
+      max-height: 200px;
+      padding-bottom: 22px;
+    }
+
+    /* Modal / Lightbox */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(25px);
+      z-index: 1000;
+      display: none;
+      place-items: center;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-modal.open {
+      display: grid;
+      opacity: 1;
+    }
+    .lightbox-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      max-width: 880px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid var(--line);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      z-index: 10;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { background: var(--orange); }
+    .lightbox-img-wrap {
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .lightbox-info {
+      padding: 28px 32px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 30px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 14px 24px;
+      border-radius: var(--radius-full);
+      background: #fff;
+      color: #04101e;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      transition: var(--transition);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Reveal Animation on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+      .hero-visual { height: 440px; }
+      .calc-card { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px; left: 16px; right: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .hero { padding: 140px 0 80px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats-row { grid-template-columns: 1fr; gap: 14px; }
+      .calc-options-grid { grid-template-columns: 1fr; }
+      .compare-slider-wrapper { height: 320px; }
+      .compare-before img { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Trang chủ Anh thanh niên thiết kế dạo">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">Anh thanh niên thiết kế dạo</span>
+      </a>
+      
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#dich-vu" data-i18n="navServices">Dịch vụ</a>
+        <a href="#du-an" data-i18n="navWork">Dự án mẫu</a>
+        <a href="#so-sanh" data-i18n="navCompare">Trước & Sau</a>
+        <a href="#bao-gia" data-i18n="navCalculator">Dự toán chi phí</a>
+        <a href="#quy-trinh" data-i18n="navProcess">Quy trình</a>
+        <a href="#faq" data-i18n="navFaq">Hỏi đáp</a>
+        <a href="#lien-he" data-i18n="navContact">Liên hệ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" data-lang="vi" class="active">VI</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="zh">中文</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="#lien-he" data-i18n="navCta">Gửi yêu cầu ↗</a>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badge-wrap">
+            <span class="live-status">
+              <span class="live-dot"></span>
+              <span data-i18n="heroLive">Sẵn sàng nhận dự án mới</span>
+            </span>
+            <span class="eyebrow" data-i18n="heroEyebrow">Design Specialist · Full-Stack Visuals</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">Ý tưởng của bạn,<br><span class="gradient-text">diện mạo chuẩn chuyên nghiệp.</span></h1>
+          
+          <p class="hero-desc" data-i18n="heroText">
+            Mình là Anh thanh niên thiết kế dạo — biến mọi ý tưởng từ logo, banner, standee, poster, menu đến website HTML thành những tác phẩm thị giác sắc nét, tăng tỷ lệ chuyển đổi và nâng tầm thương hiệu của bạn.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lien-he" data-i18n="heroButton">Bắt đầu dự án ngay ↗</a>
+            <a class="btn btn-ghost" href="#du-an" data-i18n="workButton">Khám phá sản phẩm mẫu</a>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <h4 id="statProjects">250<span>+</span></h4>
+              <p data-i18n="statProjectLabel">Ấn phẩm hoàn thành</p>
+            </div>
+            <div class="stat-item">
+              <h4 id="statRating">99.8<span>%</span></h4>
+              <p data-i18n="statRatingLabel">Khách hàng hài lòng</p>
+            </div>
+            <div class="stat-item">
+              <h4 id="statSpeed">24<span>h</span></h4>
+              <p data-i18n="statSpeedLabel">Phản hồi & Bàn giao nhanh</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-glow-orb"></div>
+          
+          <div class="floating-card card-main">
+            <span class="floating-badge">✦ Web & UI/UX Design</span>
+            <img src="https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png" alt="Thiết kế giao diện website và ứng dụng">
+          </div>
+
+          <div class="floating-card card-sub">
+            <span class="floating-badge">✦ Brand & Key Visual</span>
+            <img src="https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png" alt="Thiết kế poster và nhận diện thương hiệu">
+          </div>
+
+          <div class="interactive-stamp" title="Cam kết chất lượng đến khi bạn hài lòng">
+            làm<br>tới khi<br>ưng ý
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Ticker -->
+    <div class="marquee-container" aria-label="Danh sách năng lực">
+      <div class="marquee-track">
+        <span data-i18n="marquee">
+          LOGO BRANDING <b>✦</b> POSTER CAMPAIGN <b>✦</b> BANNER QUẢNG CÁO <b>✦</b> WEBSITE HTML LANDING PAGE <b>✦</b> STANDEE SỰ KIỆN <b>✦</b> MENU & CATALOGUE <b>✦</b> SOCIAL MEDIA KIT <b>✦</b>
+          LOGO BRANDING <b>✦</b> POSTER CAMPAIGN <b>✦</b> BANNER QUẢNG CÁO <b>✦</b> WEBSITE HTML LANDING PAGE <b>✦</b> STANDEE SỰ KIỆN <b>✦</b> MENU & CATALOGUE <b>✦</b> SOCIAL MEDIA KIT <b>✦</b>
+        </span>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="dich-vu">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="servicesEyebrow">Dịch vụ cốt lõi</span>
+            <h2 data-i18n="servicesTitle">Một điểm đến cho mọi nhu cầu thị giác.</h2>
+          </div>
+          <p data-i18n="servicesText">
+            Mỗi thiết kế đều được tối ưu về bố cục, màu sắc và typography, giúp truyền tải thông điệp một cách ấn tượng và gia tăng doanh số.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon-box">🎨</div>
+              <h3 data-i18n="serviceBrandTitle">Nhận diện thương hiệu</h3>
+              <p data-i18n="serviceBrandText">Logo biểu trưng, quy chuẩn màu sắc, card visit, phong bì thư, bộ ấn phẩm văn phòng và bộ nhận diện mạng xã hội đồng bộ.</p>
+            </div>
+            <div class="service-tags">
+              <span>Logo</span> <span>Brand Guideline</span> <span>Stationery</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon-box">🚀</div>
+              <h3 data-i18n="servicePrintTitle">Ấn phẩm quảng cáo & Bán hàng</h3>
+              <p data-i18n="servicePrintText">Poster chiến dịch, standee sự kiện, banner digital ads, tờ rơi, brochure, catalogue và menu nhà hàng sang trọng.</p>
+            </div>
+            <div class="service-tags">
+              <span>Poster</span> <span>Standee</span> <span>Brochure</span> <span>Menu</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon-box">💻</div>
+              <h3 data-i18n="serviceWebTitle">Website HTML & Landing Page</h3>
+              <p data-i18n="serviceWebText">Thiết kế landing page chuẩn responsive, tốc độ siêu tốc, hiệu ứng mượt mà và tối ưu tỉ lệ chuyển đổi người dùng.</p>
+            </div>
+            <div class="service-tags">
+              <span>HTML5/CSS3</span> <span>Responsive</span> <span>High Convert</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon-box">⚡</div>
+              <h3 data-i18n="serviceCustomTitle">Thiết kế tùy chỉnh cao cấp</h3>
+              <p data-i18n="serviceCustomText">Chỉnh sửa ảnh sản phẩm, đổi màu SKU, ghép phối cảnh 3D mockup thực tế và tạo bộ hình ảnh e-commerce chuyên nghiệp.</p>
+            </div>
+            <div class="service-tags">
+              <span>Photo Retouch</span> <span>Mockup 3D</span> <span>E-Commerce</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery & Lightbox -->
+    <section class="portfolio-section" id="du-an">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-i18n="workEyebrow">Featured Portfolio</span>
+          <h2 data-i18n="workTitle">Dự án đã thực hiện</h2>
+          <p data-i18n="workText">Bộ sưu tập các dự án tiêu biểu được tối ưu tỉ mỉ từ ý tưởng sơ khởi đến bàn giao thành phẩm.</p>
+        </div>
+
+        <div class="portfolio-filter reveal">
+          <button class="filter-btn active" data-filter="all" data-i18n="filterAll">Tất cả dự án</button>
+          <button class="filter-btn" data-filter="brand" data-i18n="filterBrand">Thương hiệu & Logo</button>
+          <button class="filter-btn" data-filter="web" data-i18n="filterWeb">Website & Landing Page</button>
+          <button class="filter-btn" data-filter="poster" data-i18n="filterPoster">Poster & Sự kiện</button>
+          <button class="filter-btn" data-filter="print" data-i18n="filterPrint">Menu & Ấn phẩm</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Item 1 -->
+          <article class="portfolio-item reveal" data-category="poster" onclick="openLightbox('https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png', 'Cyber Campaign Visual Poster', 'Poster chiến dịch công nghệ với độ tương phản cao, phong cách Neon Cyberpunk hiện đại.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png" alt="Poster chiến dịch thị giác cao cấp" loading="lazy">
+              <span class="portfolio-badge">Visual Art</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Poster / Event</span>
+              <h3 class="portfolio-title">Cyber Key Visual Poster</h3>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="portfolio-item reveal" data-category="web" onclick="openLightbox('https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png', 'Fintech & SaaS Landing Page', 'Giao diện website chuyển đổi cao cho giải pháp công nghệ tài chính, hỗ trợ đa màn hình.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png" alt="Giao diện website HTML responsive" loading="lazy">
+              <span class="portfolio-badge">UI/UX Web</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Website HTML</span>
+              <h3 class="portfolio-title">Fintech SaaS Landing Page</h3>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="portfolio-item reveal" data-category="brand" onclick="openLightbox('https://sc02.alicdn.com/kf/A1e026636a3514e02a43a3a1c9d40f3f3D.png', 'Lumina Artisan Coffee Identity', 'Bộ nhận diện thương hiệu quán cà phê phong cách tối giản thanh lịch, từ logo đến bao bì.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://sc02.alicdn.com/kf/A1e026636a3514e02a43a3a1c9d40f3f3D.png" alt="Bộ nhận diện thương hiệu cao cấp" loading="lazy">
+              <span class="portfolio-badge">Brand System</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Branding</span>
+              <h3 class="portfolio-title">Artisan Brand & Stationery</h3>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="portfolio-item reveal" data-category="print" onclick="openLightbox('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80', 'Luxury Restaurant Editorial Menu', 'Thiết kế thực đơn ẩm thực cao cấp, căn chỉnh typographic tỉ mỉ chuẩn xuất xưởng in ấn.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80" alt="Thiết kế menu nhà hàng" loading="lazy">
+              <span class="portfolio-badge">Print Ready</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Menu & Print</span>
+              <h3 class="portfolio-title">Restaurant Editorial Menu</h3>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="portfolio-item reveal" data-category="web" onclick="openLightbox('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80', 'E-Commerce Product Showcase Web', 'Trang trưng bày sản phẩm điện tử cao cấp với bố cục không gian hiện đại và animation thu hút.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Website e-commerce sáng tạo" loading="lazy">
+              <span class="portfolio-badge">Web Studio</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Website HTML</span>
+              <h3 class="portfolio-title">E-Commerce Product Experience</h3>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="portfolio-item reveal" data-category="brand" onclick="openLightbox('https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=80', 'Minimalist Tech Brand Guidelines', 'Cẩm nang hướng dẫn sử dụng thương hiệu toàn diện, bao gồm typography, hệ lưới và palette màu.')">
+            <div class="portfolio-img-wrap">
+              <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80" alt="Brand Guidelines Design" loading="lazy">
+              <span class="portfolio-badge">Identity Kit</span>
+            </div>
+            <div class="portfolio-overlay">
+              <span class="portfolio-category">Branding</span>
+              <h3 class="portfolio-title">Minimalist Tech Identity Kit</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before / After Slider -->
+    <section class="compare-section" id="so-sanh">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-i18n="compareEyebrow">Sức mạnh của thiết kế</span>
+          <h2 data-i18n="compareTitle">Trước & Sau khi được Nâng cấp</h2>
+          <p data-i18n="compareText">Kéo thanh trượt để cảm nhận sự khác biệt rõ rệt giữa bản phác thảo thô và diện mạo chuẩn thương hiệu.</p>
+        </div>
+
+        <div class="compare-container reveal">
+          <div class="compare-header">
+            <strong>✦ Bản demo chuyển đổi thương hiệu</strong>
+            <span class="muted" style="font-size: 0.85rem;">Giữ và kéo chuột để so sánh</span>
+          </div>
+          
+          <div class="compare-slider-wrapper" id="compareSlider">
+            <!-- After Image -->
+            <img class="compare-img compare-after" src="https://sc02.alicdn.com/kf/Af59b14c65ff44572b5e7565da9b40fa4H.png" alt="Sau khi thiết kế chuyên nghiệp">
+            <span class="compare-label after-label">Sau khi thiết kế ✦</span>
+
+            <!-- Before Image (Clipped) -->
+            <div class="compare-before" id="compareBefore">
+              <img src="https://sc02.alicdn.com/kf/A3b68e721f3664c22aabd724b7c372589o.png" alt="Trước khi thiết kế">
+              <span class="compare-label before-label">Ý tưởng ban đầu</span>
+            </div>
+
+            <!-- Slider Drag Handle -->
+            <div class="compare-handle" id="compareHandle">⇄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cost Estimator Calculator -->
+    <section class="calculator-section" id="bao-gia">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="calcEyebrow">Tính toán nhanh</span>
+            <h2 data-i18n="calcTitle">Dự toán chi phí thiết kế linh hoạt</h2>
+          </div>
+          <p data-i18n="calcText">Chọn các hạng mục bạn cần để nhận ngay mức giá dự kiến minh bạch, không phát sinh chi phí ẩn.</p>
+        </div>
+
+        <div class="calc-card reveal">
+          <div class="calc-form">
+            <!-- Service Type -->
+            <div class="calc-group">
+              <label data-i18n="calcTypeLabel">1. Chọn loại hình thiết kế:</label>
+              <div class="calc-options-grid">
+                <div class="calc-chip selected" onclick="selectServiceType(this, 'poster', 50000)">
+                  <span>Poster / Banner Quảng cáo</span>
+                  <b>50k+</b>
+                </div>
+                <div class="calc-chip" onclick="selectServiceType(this, 'logo', 130000)">
+                  <span>Thiết kế Logo & Brandmark</span>
+                  <b>130k+</b>
+                </div>
+                <div class="calc-chip" onclick="selectServiceType(this, 'web', 250000)">
+                  <span>Website HTML Landing Page</span>
+                  <b>250k+</b>
+                </div>
+                <div class="calc-chip" onclick="selectServiceType(this, 'combo', 350000)">
+                  <span>Combo Nhận diện toàn diện</span>
+                  <b>350k+</b>
+                </div>
+              </div>
+            </div>
+
+            <!-- Turnaround Speed -->
+            <div class="calc-group">
+              <label data-i18n="calcSpeedLabel">2. Tốc độ bàn giao mong muốn:</label>
+              <div class="calc-options-grid">
+                <div class="calc-chip selected" onclick="selectSpeed(this, 'normal', 0)">
+                  <span>Tiêu chuẩn (2 - 3 ngày)</span>
+                  <b>Miễn phí</b>
+                </div>
+                <div class="calc-chip" onclick="selectSpeed(this, 'fast', 30000)">
+                  <span>Hỏa tốc 24H (+30k)</span>
+                  <b>Ưu tiên</b>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="calc-group">
+              <label data-i18n="calcAddonLabel">3. Tùy chọn bổ sung:</label>
+              <div class="calc-options-grid">
+                <div class="calc-chip" onclick="toggleAddon(this, 'source', 25000)">
+                  <span>Bàn giao file gốc (AI, PSD, Figma)</span>
+                  <b>+25k</b>
+                </div>
+                <div class="calc-chip" onclick="toggleAddon(this, 'mockup', 15000)">
+                  <span>Bộ Mockup 3D phối cảnh thực tế</span>
+                  <b>+15k</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Box -->
+          <div class="calc-summary">
+            <div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 16px; color:#fff;" data-i18n="calcSummaryTitle">Tóm tắt báo giá</h3>
+              <div class="summary-item">
+                <span data-i18n="calcSumService">Dịch vụ chính:</span>
+                <strong id="sumServiceName">Poster / Banner Quảng cáo</strong>
+              </div>
+              <div class="summary-item">
+                <span data-i18n="calcSumSpeed">Thời gian:</span>
+                <strong id="sumSpeedName">2 - 3 ngày</strong>
+              </div>
+              <div class="summary-item">
+                <span data-i18n="calcSumAddons">Phụ phí / File gốc:</span>
+                <strong id="sumAddonsName">0 đ</strong>
+              </div>
+            </div>
+
+            <div class="summary-total">
+              <div class="summary-total-label" data-i18n="calcTotalLabel">Dự toán ngân sách:</div>
+              <div class="summary-price" id="calcTotalPrice">50.000 đ</div>
+              <a class="btn btn-fire" style="width: 100%;" href="#lien-he" onclick="applyPackageToBrief()" data-i18n="calcBookBtn">Đặt thiết kế theo gói này ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Process Section -->
+    <section id="quy-trinh">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="processEyebrow">Quy trình chuyên nghiệp</span>
+            <h2 data-i18n="processTitle">Làm việc rõ ràng, bàn giao đúng hẹn.</h2>
+          </div>
+          <p data-i18n="processText">
+            Mỗi bước đều có sự tương tác trực tiếp, đảm bảo bạn luôn nắm rõ tiến độ và hài lòng tuyệt đối với kết quả.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon-box" style="font-family:'Space Grotesk'; font-weight:800;">01</div>
+            <h3>Tiếp nhận Brief</h3>
+            <p>Trao đổi về ý tưởng, phong cách mong muốn, màu sắc, đối tượng khách hàng và mục tiêu sử dụng ấn phẩm.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon-box" style="font-family:'Space Grotesk'; font-weight:800;">02</div>
+            <h3>Phác thảo & Demo</h3>
+            <p>Lên bản demo thiết kế đầu tiên, phối cảnh mockup thực tế để bạn dễ dàng hình dung sản phẩm hoàn thiện.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon-box" style="font-family:'Space Grotesk'; font-weight:800;">03</div>
+            <h3>Tinh chỉnh theo ý</h3>
+            <p>Tiếp thu góp ý và chỉnh sửa chi tiết cho đến khi bạn thấy vừa ý nhất. Không giới hạn số lần sửa hợp lý.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon-box" style="font-family:'Space Grotesk'; font-weight:800;">04</div>
+            <h3>Bàn giao đầy đủ</h3>
+            <p>Đóng gói file sắc nét chuẩn in ấn (PDF, PNG, JPG) hoặc mã nguồn HTML tối ưu, sẵn sàng sử dụng ngay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="portfolio-section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-i18n="faqEyebrow">Giải đáp thắc mắc</span>
+          <h2 data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+          <p data-i18n="faqText">Những băn khoăn phổ biến trước khi bắt đầu một dự án thiết kế.</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item reveal">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>1. Thời gian hoàn thành một thiết kế là bao lâu?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Thông thường từ 1 - 3 ngày làm việc tùy vào độ phức tạp. Với các yêu cầu cần gấp trong ngày, mình có gói hỗ trợ hỏa tốc 24H để kịp chiến dịch của bạn.
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>2. Tôi được chỉnh sửa thiết kế bao nhiêu lần?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Phương châm của mình là "Làm tới khi bạn ưng ý". Mình sẽ đồng hành chỉnh sửa chi tiết về màu sắc, bố cục, câu chữ để sản phẩm đạt độ hoàn thiện cao nhất.
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>3. Khi bàn giao, tôi sẽ nhận được những file gì?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Bạn sẽ nhận đầy đủ file ảnh chất lượng cao chuẩn web/mạng xã hội (PNG, JPG), file PDF chuẩn xuất xưởng in ấn, và file gốc (AI, PSD, Figma, HTML) nếu có yêu cầu.
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <span>4. Hình thức thanh toán và đặt cọc như thế nào?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Chỉ cần tạm ứng 30% - 50% sau khi chốt ý tưởng, phần còn lại thanh toán khi bạn đã hoàn toàn hài lòng với bản xem trước và sẵn sàng nhận file gốc.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Brief Builder Section -->
+    <section class="contact-section" id="lien-he">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Info Card -->
+          <div class="contact-info-card reveal">
+            <div>
+              <span class="eyebrow" data-i18n="contactEyebrow">Let's create together</span>
+              <h2 data-i18n="contactTitle">Cùng biến ý tưởng thành tác phẩm đáng nhớ.</h2>
+              <p style="color: rgba(255,255,255,0.8); margin-top: 12px;" data-i18n="contactText">
+                Anh thanh niên thiết kế dạo luôn sẵn sàng hỗ trợ bạn nhanh chóng, giá cả linh hoạt, làm việc tận tâm và đồng hành dài lâu.
+              </p>
+
+              <div class="contact-channels">
+                <a class="channel-box" href="https://m.me/1569700249549760" target="_blank" rel="noopener">
+                  <div class="channel-icon">💬</div>
+                  <div class="channel-meta">
+                    <strong>Messenger Fanpage</strong>
+                    <span>Phản hồi tức thì 24/7</span>
+                  </div>
+                </a>
+
+                <div class="channel-box" style="cursor: pointer;" onclick="copyContactText()">
+                  <div class="channel-icon">📋</div>
+                  <div class="channel-meta">
+                    <strong data-i18n="copyBriefTitle">Sao chép mẫu Brief nhanh</strong>
+                    <span data-i18n="copyBriefDesc">Bấm để copy lời nhắn gửi qua Zalo / Facebook</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR Messenger Card -->
+            <div style="display:flex; align-items:center; gap:20px; padding:20px; background:rgba(0,0,0,0.3); border-radius:18px; border:1px solid rgba(255,255,255,0.1);">
+              <img src="https://sc04.alicdn.com/kf/S35f145c6ca914915bebce21b61861c6fJ.jpg" alt="Mã QR liên hệ Messenger" style="width:84px; height:84px; border-radius:12px; background:#fff; padding:4px;">
+              <div>
+                <strong style="color:#fff; display:block; font-size:0.95rem;">Quét QR Messenger</strong>
+                <span class="muted" style="font-size:0.82rem;">Trò chuyện và gửi file ảnh trực tiếp cho mình</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brief Form Card -->
+          <div class="form-card reveal">
+            <h3 style="font-size: 1.4rem; margin-bottom: 20px; color:#fff;" data-i18n="formTitle">Gửi nhanh yêu cầu thiết kế</h3>
+            
+            <form id="designBriefForm" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label data-i18n="formNameLabel">Tên hoặc Thương hiệu của bạn *</label>
+                <input type="text" class="form-control" id="clientName" placeholder="Ví dụ: Anh Nam - Shop Thời Trang" required>
+              </div>
+
+              <div class="form-group">
+                <label data-i18n="formContactLabel">Số điện thoại / Zalo / Facebook link *</label>
+                <input type="text" class="form-control" id="clientContact" placeholder="Ví dụ: 0988xxxxxx hoặc m.me/..." required>
+              </div>
+
+              <div class="form-group">
+                <label data-i18n="formCategoryLabel">Hạng mục cần làm</label>
+                <select class="form-control" id="clientCategory">
+                  <option value="Poster / Banner Quảng cáo">Poster / Banner Quảng cáo</option>
+                  <option value="Logo & Nhận diện thương hiệu">Logo & Nhận diện thương hiệu</option>
+                  <option value="Website HTML / Landing Page">Website HTML / Landing Page</option>
+                  <option value="Menu / Standee / In ấn">Menu / Standee / In ấn</option>
+                  <option value="Thiết kế theo yêu cầu khác">Thiết kế theo yêu cầu khác</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label data-i18n="formDescLabel">Mô tả tóm tắt ý tưởng & Ngân sách dự kiến</label>
+                <textarea class="form-control" id="clientDesc" placeholder="Mô tả phong cách bạn thích, màu sắc chủ đạo, thời gian cần xong..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem;" data-i18n="formSubmitBtn">
+                Tạo Brief & Mở Messenger gửi ngay ↗
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightboxDirect()">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Chi tiết dự án">
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle" style="font-size:1.4rem; color:#fff; margin-bottom:8px;"></h3>
+        <p id="lightboxDesc" style="color:var(--text-secondary); font-size:0.95rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="color:#fff; font-size:1.15rem; font-family:'Space Grotesk';">ANH THANH NIÊN / STUDIO</strong>
+          <p style="color:var(--muted); margin-top:4px;" data-i18n="footerTagline">Chuyên Gia Thiết Kế Đồ Họa & Website HTML Chuyên Nghiệp.</p>
+        </div>
+        <div style="display:flex; gap:24px;">
+          <a href="#dich-vu" data-i18n="navServices">Dịch vụ</a>
+          <a href="#du-an" data-i18n="navWork">Dự án</a>
+          <a href="#so-sanh" data-i18n="navCompare">Trước & Sau</a>
+          <a href="#lien-he" data-i18n="navContact">Liên hệ</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Anh thanh niên thiết kế dạo. All rights reserved.</div>
+        <div style="color:var(--cyan); font-weight:700;">Designed with Passion & Precision ✦</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Element -->
+  <div id="toast"><span>✓</span> <span id="toastMsg">Đã sao chép lời nhắn mẫu thành công!</span></div>
+
+  <!-- JavaScript Interaction Logic & i18n -->
+  <script>
+    // Header Scroll Glass Effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Reveal Animation on Scroll (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Portfolio Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        portfolioItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+            setTimeout(() => item.classList.add('is-visible'), 50);
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Functionality
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    function openLightbox(src, title, desc) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = desc;
+      lightboxModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e.target === lightboxModal) {
+        closeLightboxDirect();
+      }
+    }
+
+    function closeLightboxDirect() {
+      lightboxModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightboxDirect();
+    });
+
+    // Before/After Interactive Comparison Slider
+    const compareSlider = document.getElementById('compareSlider');
+    const compareBefore = document.getElementById('compareBefore');
+    const compareHandle = document.getElementById('compareHandle');
+    let isDragging = false;
+
+    function setSliderPosition(x) {
+      const rect = compareSlider.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      pos = Math.max(0, Math.min(1, pos));
+      compareBefore.style.width = (pos * 100) + '%';
+      compareHandle.style.left = (pos * 100) + '%';
+    }
+
+    compareSlider.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      setSliderPosition(e.clientX);
+    });
+
+    compareSlider.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      setSliderPosition(e.touches[0].clientX);
+    });
+
+    // Cost Estimator Calculator Logic
+    let basePrice = 50000;
+    let speedPrice = 0;
+    let addonPrice = 0;
+    let currentServiceName = 'Poster / Banner Quảng cáo';
+    let currentSpeedName = '2 - 3 ngày';
+
+    function updateCalculator() {
+      const total = basePrice + speedPrice + addonPrice;
+      document.getElementById('sumServiceName').textContent = currentServiceName;
+      document.getElementById('sumSpeedName').textContent = currentSpeedName;
+      document.getElementById('sumAddonsName').textContent = addonPrice > 0 ? (addonPrice.toLocaleString('vi-VN') + ' đ') : '0 đ';
+      document.getElementById('calcTotalPrice').textContent = total.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function selectServiceType(el, type, price) {
+      el.parentElement.querySelectorAll('.calc-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      basePrice = price;
+      currentServiceName = el.querySelector('span').textContent;
+      updateCalculator();
+    }
+
+    function selectSpeed(el, speed, price) {
+      el.parentElement.querySelectorAll('.calc-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      speedPrice = price;
+      currentSpeedName = el.querySelector('span').textContent;
+      updateCalculator();
+    }
+
+    function toggleAddon(el, addon, price) {
+      el.classList.toggle('selected');
+      if (el.classList.contains('selected')) {
+        addonPrice += price;
+      } else {
+        addonPrice -= price;
+      }
+      updateCalculator();
+    }
+
+    function applyPackageToBrief() {
+      document.getElementById('clientCategory').value = currentServiceName.includes('Logo') ? 'Logo & Nhận diện thương hiệu' : currentServiceName.includes('Web') ? 'Website HTML / Landing Page' : 'Poster / Banner Quảng cáo';
+      document.getElementById('clientDesc').value = `Gói dự toán: ${currentServiceName} | Thời gian: ${currentSpeedName} | Dự toán: ${document.getElementById('calcTotalPrice').textContent}`;
+    }
+
+    // FAQ Accordion
+    function toggleFaq(headerEl) {
+      const item = headerEl.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    }
+
+    // Toast Notification Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function copyContactText() {
+      const lang = localStorage.getItem('preferredLanguage') || 'vi';
+      const text = lang === 'zh'
+        ? '你好，我想咨询设计需求：\n- Hạng mục: ...\n- Thời gian mong muốn: ...\n- Ngân sách: ...'
+        : lang === 'en'
+        ? 'Hello, I would like to request a design quote:\n- Project: ...\n- Timeline: ...\n- Budget: ...'
+        : 'Xin chào Anh thanh niên thiết kế dạo, mình muốn trao đổi về dự án thiết kế:\n- Hạng mục cần làm: ...\n- Phong cách mong muốn: ...\n- Thời gian cần hoàn thành: ...';
+      
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast(translations[lang]?.toastCopied || 'Đã sao chép mẫu Brief thành công!');
+      });
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const contact = document.getElementById('clientContact').value;
+      const cat = document.getElementById('clientCategory').value;
+      const desc = document.getElementById('clientDesc').value;
+
+      const briefText = `[BRIEF THIẾT KẾ MỚI]\nKhách hàng: ${name}\nLiên hệ: ${contact}\nHạng mục: ${cat}\nNội dung chi tiết: ${desc}`;
+      navigator.clipboard?.writeText(briefText);
+      showToast('Đã lưu Brief & mở Messenger...');
+      setTimeout(() => {
+        window.open('https://m.me/1569700249549760', '_blank');
+      }, 800);
+    }
+
+    // Multilingual Translations (VI / EN / ZH)
+    const translations = {
+      vi: {
+        navServices: 'Dịch vụ', navWork: 'Dự án mẫu', navCompare: 'Trước & Sau', navCalculator: 'Dự toán chi phí', navProcess: 'Quy trình', navFaq: 'Hỏi đáp', navContact: 'Liên hệ', navCta: 'Gửi yêu cầu ↗',
+        heroLive: 'Sẵn sàng nhận dự án mới', heroEyebrow: 'Design Specialist · Full-Stack Visuals',
+        heroTitle: 'Ý tưởng của bạn,<br><span class="gradient-text">diện mạo chuẩn chuyên nghiệp.</span>',
+        heroText: 'Mình là Anh thanh niên thiết kế dạo — biến mọi ý tưởng từ logo, banner, standee, poster, menu đến website HTML thành những tác phẩm thị giác sắc nét, tăng tỷ lệ chuyển đổi và nâng tầm thương hiệu của bạn.',
+        heroButton: 'Bắt đầu dự án ngay ↗', workButton: 'Khám phá sản phẩm mẫu',
+        statProjectLabel: 'Ấn phẩm hoàn thành', statRatingLabel: 'Khách hàng hài lòng', statSpeedLabel: 'Phản hồi & Bàn giao nhanh',
+        marquee: 'LOGO BRANDING <b>✦</b> POSTER CAMPAIGN <b>✦</b> BANNER QUẢNG CÁO <b>✦</b> WEBSITE HTML LANDING PAGE <b>✦</b> STANDEE SỰ KIỆN <b>✦</b> MENU & CATALOGUE <b>✦</b> SOCIAL MEDIA KIT <b>✦</b>',
+        servicesEyebrow: 'Dịch vụ cốt lõi', servicesTitle: 'Một điểm đến cho mọi nhu cầu thị giác.', servicesText: 'Mỗi thiết kế đều được tối ưu về bố cục, màu sắc và typography, giúp truyền tải thông điệp một cách ấn tượng và gia tăng doanh số.',
+        serviceBrandTitle: 'Nhận diện thương hiệu', serviceBrandText: 'Logo biểu trưng, quy chuẩn màu sắc, card visit, phong bì thư, bộ ấn phẩm văn phòng và bộ nhận diện mạng xã hội đồng bộ.',
+        servicePrintTitle: 'Ấn phẩm quảng cáo & Bán hàng', servicePrintText: 'Poster chiến dịch, standee sự kiện, banner digital ads, tờ rơi, brochure, catalogue và menu nhà hàng sang trọng.',
+        serviceWebTitle: 'Website HTML & Landing Page', serviceWebText: 'Thiết kế landing page chuẩn responsive, tốc độ siêu tốc, hiệu ứng mượt mà và tối ưu tỉ lệ chuyển đổi người dùng.',
+        serviceCustomTitle: 'Thiết kế tùy chỉnh cao cấp', serviceCustomText: 'Chỉnh sửa ảnh sản phẩm, đổi màu SKU, ghép phối cảnh 3D mockup thực tế và tạo bộ hình ảnh e-commerce chuyên nghiệp.',
+        workEyebrow: 'Featured Portfolio', workTitle: 'Dự án đã thực hiện', workText: 'Bộ sưu tập các dự án tiêu biểu được tối ưu tỉ mỉ từ ý tưởng sơ khởi đến bàn giao thành phẩm.',
+        filterAll: 'Tất cả dự án', filterBrand: 'Thương hiệu & Logo', filterWeb: 'Website & Landing Page', filterPoster: 'Poster & Sự kiện', filterPrint: 'Menu & Ấn phẩm',
+        compareEyebrow: 'Sức mạnh của thiết kế', compareTitle: 'Trước & Sau khi được Nâng cấp', compareText: 'Kéo thanh trượt để cảm nhận sự khác biệt rõ rệt giữa bản phác thảo thô và diện mạo chuẩn thương hiệu.',
+        calcEyebrow: 'Tính toán nhanh', calcTitle: 'Dự toán chi phí thiết kế linh hoạt', calcText: 'Chọn các hạng mục bạn cần để nhận ngay mức giá dự kiến minh bạch, không phát sinh chi phí ẩn.',
+        calcTypeLabel: '1. Chọn loại hình thiết kế:', calcSpeedLabel: '2. Tốc độ bàn giao mong muốn:', calcAddonLabel: '3. Tùy chọn bổ sung:',
+        calcSummaryTitle: 'Tóm tắt báo giá', calcSumService: 'Dịch vụ chính:', calcSumSpeed: 'Thời gian:', calcSumAddons: 'Phụ phí / File gốc:', calcTotalLabel: 'Dự toán ngân sách:', calcBookBtn: 'Đặt thiết kế theo gói này ↗',
+        processEyebrow: 'Quy trình chuyên nghiệp', processTitle: 'Làm việc rõ ràng, bàn giao đúng hẹn.', processText: 'Mỗi bước đều có sự tương tác trực tiếp, đảm bảo bạn luôn nắm rõ tiến độ và hài lòng tuyệt đối với kết quả.',
+        faqEyebrow: 'Giải đáp thắc mắc', faqTitle: 'Câu hỏi thường gặp', faqText: 'Những băn khoăn phổ biến trước khi bắt đầu một dự án thiết kế.',
+        contactEyebrow: "Let's create together", contactTitle: 'Cùng biến ý tưởng thành tác phẩm đáng nhớ.', contactText: 'Anh thanh niên thiết kế dạo luôn sẵn sàng hỗ trợ bạn nhanh chóng, giá cả linh hoạt, làm việc tận tâm và đồng hành dài lâu.',
+        copyBriefTitle: 'Sao chép mẫu Brief nhanh', copyBriefDesc: 'Bấm để copy lời nhắn gửi qua Zalo / Facebook',
+        formTitle: 'Gửi nhanh yêu cầu thiết kế', formNameLabel: 'Tên hoặc Thương hiệu của bạn *', formContactLabel: 'Số điện thoại / Zalo / Facebook link *', formCategoryLabel: 'Hạng mục cần làm', formDescLabel: 'Mô tả tóm tắt ý tưởng & Ngân sách dự kiến', formSubmitBtn: 'Tạo Brief & Mở Messenger gửi ngay ↗',
+        footerTagline: 'Chuyên Gia Thiết Kế Đồ Họa & Website HTML Chuyên Nghiệp.', toastCopied: 'Đã sao chép mẫu Brief thành công!'
+      },
+      en: {
+        navServices: 'Services', navWork: 'Work', navCompare: 'Before & After', navCalculator: 'Cost Estimator', navProcess: 'Process', navFaq: 'FAQ', navContact: 'Contact', navCta: 'Start a Brief ↗',
+        heroLive: 'Available for new projects', heroEyebrow: 'Design Specialist · Full-Stack Visuals',
+        heroTitle: 'Your vision,<br><span class="gradient-text">expertly crafted.</span>',
+        heroText: 'I am The Casual Young Designer — transforming logos, campaign posters, ad banners, menus, and high-converting HTML landing pages into memorable, polished digital assets.',
+        heroButton: 'Start a Project ↗', workButton: 'Explore Portfolio',
+        statProjectLabel: 'Completed Projects', statRatingLabel: 'Client Satisfaction', statSpeedLabel: 'Fast Turnaround',
+        marquee: 'LOGO BRANDING <b>✦</b> POSTER CAMPAIGN <b>✦</b> AD BANNER <b>✦</b> HTML LANDING PAGE <b>✦</b> EVENT STANDEE <b>✦</b> MENU & CATALOGUE <b>✦</b> SOCIAL MEDIA KIT <b>✦</b>',
+        servicesEyebrow: 'Core Capabilities', servicesTitle: 'One studio for all your visual needs.', servicesText: 'Every design is engineered with balanced composition, typography, and color harmony to maximize engagement and conversions.',
+        serviceBrandTitle: 'Brand Identity', serviceBrandText: 'Logos, color palettes, business cards, corporate stationery, and cohesive social media branding kits.',
+        servicePrintTitle: 'Sales & Print Media', servicePrintText: 'Campaign posters, event standees, digital ads, brochures, product catalogues, and restaurant menus.',
+        serviceWebTitle: 'HTML Websites & Landing Pages', serviceWebText: 'High-speed, responsive, and animated landing pages built to drive conversions.',
+        serviceCustomTitle: 'Custom Creative Solutions', serviceCustomText: 'High-end photo retouching, SKU color variations, realistic 3D mockups, and e-commerce visual suites.',
+        workEyebrow: 'Featured Portfolio', workTitle: 'Selected Projects', workText: 'A curated showcase of design solutions from initial concepts to final deployment.',
+        filterAll: 'All Works', filterBrand: 'Branding & Logo', filterWeb: 'Web & Landing Page', filterPoster: 'Posters & Events', filterPrint: 'Menu & Print',
+        compareEyebrow: 'The Power of Design', compareTitle: 'Before & After Transformation', compareText: 'Drag the slider to see how rough concepts evolve into premium branded visuals.',
+        calcEyebrow: 'Quick Calculation', calcTitle: 'Interactive Project Estimator', calcText: 'Select your deliverables to get an instant, transparent price estimate.',
+        calcTypeLabel: '1. Select Service Type:', calcSpeedLabel: '2. Turnaround Speed:', calcAddonLabel: '3. Add-ons:',
+        calcSummaryTitle: 'Quote Summary', calcSumService: 'Primary Service:', calcSumSpeed: 'Timeline:', calcSumAddons: 'Add-ons / Source:', calcTotalLabel: 'Estimated Budget:', calcBookBtn: 'Order This Package ↗',
+        processEyebrow: 'Workflow', processTitle: 'Transparent process, punctual delivery.', processText: 'Direct communication at every stage ensures complete alignment with your vision.',
+        faqEyebrow: 'FAQ', faqTitle: 'Frequently Asked Questions', faqText: 'Common questions answered before getting started.',
+        contactEyebrow: "Let's create together", contactTitle: 'Let’s turn your ideas into striking visuals.', contactText: 'Quick turnaround, flexible budget, and dedicated support every step of the way.',
+        copyBriefTitle: 'Copy Sample Brief', copyBriefDesc: 'Click to copy formatted text for Messenger / Zalo',
+        formTitle: 'Submit a Quick Brief', formNameLabel: 'Your Name or Brand *', formContactLabel: 'Phone / Zalo / Social Link *', formCategoryLabel: 'Project Category', formDescLabel: 'Brief Description & Budget', formSubmitBtn: 'Generate Brief & Open Messenger ↗',
+        footerTagline: 'Professional Graphic Designer & HTML Web Specialist.', toastCopied: 'Sample brief copied to clipboard!'
+      },
+      zh: {
+        navServices: '设计服务', navWork: '作品展示', navCompare: '前后对比', navCalculator: '预算估算', navProcess: '合作流程', navFaq: '常见问题', navContact: '联系咨询', navCta: '提交需求 ↗',
+        heroLive: '当前可接新单', heroEyebrow: '专业视觉设计 · 全案视觉专家',
+        heroTitle: '你的创意想法，<br><span class="gradient-text">专业级惊艳呈现。</span>',
+        heroText: '我是“随性青年设计师”——专注为品牌与个人打造 Logo 标识、宣传海报、展架横幅、精美菜单及高性能 HTML 响应式落地页，提升品牌质感与转化率。',
+        heroButton: '立即开启项目 ↗', workButton: '浏览精选作品',
+        statProjectLabel: '已交付作品', statRatingLabel: '客户满意度', statSpeedLabel: '高效响应与交付',
+        marquee: 'LOGO 品牌设计 <b>✦</b> 宣传海报 <b>✦</b> 广告横幅 <b>✦</b> HTML 落地页 <b>✦</b> 活动展架 <b>✦</b> 菜单画册 <b>✦</b> 社媒全套视觉 <b>✦</b>',
+        servicesEyebrow: '核心能力', servicesTitle: '一站式满足所有视觉需求。', servicesText: '每个作品都在排版、色彩与空间层级上精细打磨，兼具美学价值与商业转化力。',
+        serviceBrandTitle: '品牌视觉识别', serviceBrandText: '标志 Logo、标准色规范、名片、办公文具物料及社交媒体全套视觉体系。',
+        servicePrintTitle: '宣传与印刷物料', servicePrintText: '活动海报、宣传展架、数字广告横幅、折页手册、产品画册与高端餐饮菜单。',
+        serviceWebTitle: 'HTML 网站与落地页', serviceWebText: '高转化、响应式且动画丝滑的单页网站，兼容手机与桌面端。',
+        serviceCustomTitle: '高级定制设计', serviceCustomText: '电商产品精修、SKU 换色、3D 真实场景样机效果图渲染。',
+        workEyebrow: '精选案例', workTitle: '精选作品集', workText: '汇集真实商业设计案例，从概念构思到最终高品质交付。',
+        filterAll: '全部作品', filterBrand: '品牌 & Logo', filterWeb: '网站 & 落地页', filterPoster: '海报 & 活动', filterPrint: '菜单 & 印刷',
+        compareEyebrow: '设计的力量', compareTitle: '设计升级前后对比', compareText: '左右拖动滑块，直观感受从简陋草稿到专业视觉资产的质感飞跃。',
+        calcEyebrow: '即时计算', calcTitle: '灵活设计预算计算器', calcText: '自主选择所需服务与交付周期，获取清晰透明的预算评估。',
+        calcTypeLabel: '1. 选择设计项目：', calcSpeedLabel: '2. 交付周期要求：', calcAddonLabel: '3. 增值选项：',
+        calcSummaryTitle: '预算明细', calcSumService: '核心服务：', calcSumSpeed: '周期：', calcSumAddons: '源文件/增值项：', calcTotalLabel: '预计预算：', calcBookBtn: '按此方案定制 ↗',
+        processEyebrow: '合作流程', processTitle: '流程清晰透明，按时高质交付。', processText: '每一步均直接沟通确认，确保完全符合你的预期。',
+        faqEyebrow: '答疑解惑', faqTitle: '常见问题解答', faqText: '合作前大家最常关心的关键细节。',
+        contactEyebrow: '开启合作', contactTitle: '让我们一起把想法变成难忘的视觉杰作。', contactText: '响应快速，预算灵活，全程细致服务，为你打造满意作品。',
+        copyBriefTitle: '一键复制需求模板', copyBriefDesc: '点击复制标准留言文本，方便发送至微信/Messenger',
+        formTitle: '快捷提交设计需求', formNameLabel: '您的姓名或品牌名称 *', formContactLabel: '电话 / 微信 / 社交账号 *', formCategoryLabel: '所需设计类别', formDescLabel: '需求描述与预算范围', formSubmitBtn: '生成需求单并打开 Messenger ↗',
+        footerTagline: '专业视觉平面设计师 & HTML 网页制作专家。', toastCopied: '需求模板已复制到剪贴板！'
+      }
+    };
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.vi;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      localStorage.setItem('preferredLanguage', lang);
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Initialize Language
+    applyLanguage(localStorage.getItem('preferredLanguage') || 'vi');
+  </script>
+</body>
+</html>
